@@ -1,0 +1,119 @@
+.signup-choice-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f9fa;
+}
+
+.choice-section {
+  width: 100%;
+  max-width: 800px;
+  padding: 2rem;
+}
+
+.choice-container {
+  background: white;
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.choice-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0D1282;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.choice-message {
+  color: #6c757d;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.choice-buttons {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.choice-button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.choice-button:hover {
+  transform: translateY(-4px);
+  border-color: #0D1282;
+  box-shadow: 0 8px 24px rgba(13, 18, 130, 0.15);
+}
+
+.choice-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.choice-button h2 {
+  color: #0D1282;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.choice-button p {
+  color: #6c757d;
+  text-align: center;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 1rem;
+  color: #6c757d;
+}
+
+.login-text {
+  color: #0D1282;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-text:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .choice-section {
+    padding: 1rem;
+  }
+
+  .choice-container {
+    padding: 2rem;
+  }
+
+  .choice-buttons {
+    flex-direction: column;
+  }
+
+  .choice-button {
+    padding: 1.5rem;
+  }
+
+  .choice-title {
+    font-size: 2rem;
+  }
+}   
