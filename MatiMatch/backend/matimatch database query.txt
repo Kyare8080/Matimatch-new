@@ -1,0 +1,422 @@
+-- MatiMatch Database Schema
+-- Created for BSIT Capstone Project: Community Centered Gig and Job Matching System
+
+-- Create Database
+CREATE DATABASE matimatch;
+USE matimatch;
+
+-- =============================================
+-- CORE USER MANAGEMENT TABLES
+-- =============================================
+
+-- Users Table (Main user authentication)
+CREATE TABLE users (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    phone VARCHAR(20),
+    user_type ENUM('admin', 'service_seeker', 'service_provider') NOT NULL,
+    is_verified BOOLEAN DEFAULT FALSE,
+    verification_status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    last_login TIMESTAMP NULL
+);
+
+-- User Profiles Table (Extended personal information)
+CREATE TABLE user_profiles (
+    profile_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    first_name VARCHAR(50) NOT NULL,
+    middle_name VARCHAR(50),
+    last_name VARCHAR(50) NOT NULL,
+    birth_date DATE,
+    gender ENUM('male', 'female', 'other'),
+    address TEXT,
+    barangay VARCHAR(100),
+    city VARCHAR(100) DEFAULT 'Mati City',
+    province VARCHAR(100) DEFAULT 'Davao Oriental',
+    profile_picture VARCHAR(255),
+    bio TEXT,
+    trust_score DECIMAL(3,2) DEFAULT 5.00,
+    total_transactions INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- ID Verification Table (For OCR and face matching)
+CREATE TABLE id_verification (
+    verification_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    id_type ENUM('PRC', 'SSS', 'UMID', 'Driver_License', 'National_ID', 'Passport') NOT NULL,
+    id_number VARCHAR(50) NOT NULL,
+    id_image_path VARCHAR(255) NOT NULL,
+    selfie_image_path VARCHAR(255) NOT NULL,
+    ocr_extracted_text TEXT,
+    face_match_score DECIMAL(4,3),
+    verification_status ENUM('pending', 'verified', 'rejected') DEFAULT 'pending',
+    verified_by INT NULL,
+    verification_date TIMESTAMP NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (verified_by) REFERENCES users(user_id)
+);
+
+-- Document Upload Table (For additional verification documents)
+CREATE TABLE document_uploads (
+    document_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    document_type ENUM('resume', 'pds', 'letter_of_intent', 'school_credentials', 'work_experience', 'barangay_clearance') NOT NULL,
+    file_name VARCHAR(255) NOT NULL,
+    file_path VARCHAR(255) NOT NULL,
+    upload_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    verification_status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- =============================================
+-- SERVICE CATEGORIES AND LISTINGS
+-- =============================================
+
+-- Service Categories Table
+CREATE TABLE service_categories (
+    category_id INT PRIMARY KEY AUTO_INCREMENT,
+    category_name VARCHAR(100) NOT NULL,
+    description TEXT,
+    icon_path VARCHAR(255),
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Service Listings Table (Posted by service providers)
+CREATE TABLE service_listings (
+    listing_id INT PRIMARY KEY AUTO_INCREMENT,
+    provider_id INT NOT NULL,
+    category_id INT NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    description TEXT NOT NULL,
+    price_min DECIMAL(10,2),
+    price_max DECIMAL(10,2),
+    price_type ENUM('fixed', 'hourly', 'negotiable') DEFAULT 'fixed',
+    availability_schedule JSON, -- Store schedule as JSON
+    location_preference ENUM('client_location', 'provider_location', 'both') DEFAULT 'both',
+    service_images JSON, -- Array of image paths
+    is_active BOOLEAN DEFAULT TRUE,
+    views_count INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (provider_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES service_categories(category_id)
+);
+
+-- Service Requests Table (Posted by service seekers)
+CREATE TABLE service_requests (
+    request_id INT PRIMARY KEY AUTO_INCREMENT,
+    seeker_id INT NOT NULL,
+    category_id INT NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    description TEXT NOT NULL,
+    budget_min DECIMAL(10,2),
+    budget_max DECIMAL(10,2),
+    preferred_date DATE,
+    preferred_time TIME,
+    location TEXT,
+    urgency ENUM('low', 'medium', 'high') DEFAULT 'medium',
+    status ENUM('open', 'in_progress', 'completed', 'cancelled') DEFAULT 'open',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (seeker_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES service_categories(category_id)
+);
+
+-- =============================================
+-- BOOKING AND TRANSACTION MANAGEMENT
+-- =============================================
+
+-- Bookings Table
+CREATE TABLE bookings (
+    booking_id INT PRIMARY KEY AUTO_INCREMENT,
+    seeker_id INT NOT NULL,
+    provider_id INT NOT NULL,
+    listing_id INT,
+    request_id INT,
+    service_title VARCHAR(200) NOT NULL,
+    service_description TEXT,
+    agreed_price DECIMAL(10,2) NOT NULL,
+    scheduled_date DATE NOT NULL,
+    scheduled_time TIME NOT NULL,
+    location TEXT,
+    status ENUM('pending', 'confirmed', 'in_progress', 'completed', 'cancelled', 'disputed') DEFAULT 'pending',
+    payment_status ENUM('pending', 'paid', 'refunded') DEFAULT 'pending',
+    completion_date TIMESTAMP NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (seeker_id) REFERENCES users(user_id),
+    FOREIGN KEY (provider_id) REFERENCES users(user_id),
+    FOREIGN KEY (listing_id) REFERENCES service_listings(listing_id),
+    FOREIGN KEY (request_id) REFERENCES service_requests(request_id)
+);
+
+-- Reviews and Ratings Table
+CREATE TABLE reviews (
+    review_id INT PRIMARY KEY AUTO_INCREMENT,
+    booking_id INT NOT NULL,
+    reviewer_id INT NOT NULL,
+    reviewee_id INT NOT NULL,
+    rating INT CHECK (rating >= 1 AND rating <= 5),
+    review_text TEXT,
+    review_type ENUM('seeker_to_provider', 'provider_to_seeker') NOT NULL,
+    is_flagged BOOLEAN DEFAULT FALSE,
+    flag_reason VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (booking_id) REFERENCES bookings(booking_id) ON DELETE CASCADE,
+    FOREIGN KEY (reviewer_id) REFERENCES users(user_id),
+    FOREIGN KEY (reviewee_id) REFERENCES users(user_id)
+);
+
+-- =============================================
+-- MESSAGING SYSTEM
+-- =============================================
+
+-- Messages Table
+CREATE TABLE messages (
+    message_id INT PRIMARY KEY AUTO_INCREMENT,
+    sender_id INT NOT NULL,
+    receiver_id INT NOT NULL,
+    booking_id INT,
+    message_text TEXT NOT NULL,
+    is_read BOOLEAN DEFAULT FALSE,
+    message_type ENUM('text', 'image', 'document') DEFAULT 'text',
+    attachment_path VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (sender_id) REFERENCES users(user_id),
+    FOREIGN KEY (receiver_id) REFERENCES users(user_id),
+    FOREIGN KEY (booking_id) REFERENCES bookings(booking_id)
+);
+
+-- =============================================
+-- NOTIFICATIONS SYSTEM
+-- =============================================
+
+-- Notifications Table
+CREATE TABLE notifications (
+    notification_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    message TEXT NOT NULL,
+    type ENUM('booking', 'review', 'system', 'verification', 'demand_forecast') NOT NULL,
+    related_id INT, -- Can reference booking_id, review_id, etc.
+    is_read BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- =============================================
+-- DEMAND FORECASTING DATA
+-- =============================================
+
+-- Service Demand History Table (For ETS forecasting)
+CREATE TABLE service_demand_history (
+    demand_id INT PRIMARY KEY AUTO_INCREMENT,
+    category_id INT NOT NULL,
+    date_recorded DATE NOT NULL,
+    hour_of_day INT CHECK (hour_of_day >= 0 AND hour_of_day <= 23),
+    demand_count INT DEFAULT 0,
+    booking_count INT DEFAULT 0,
+    completion_count INT DEFAULT 0,
+    location_area VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (category_id) REFERENCES service_categories(category_id)
+);
+
+-- Demand Forecasts Table (ETS model predictions)
+CREATE TABLE demand_forecasts (
+    forecast_id INT PRIMARY KEY AUTO_INCREMENT,
+    category_id INT NOT NULL,
+    forecast_date DATE NOT NULL,
+    forecast_hour INT,
+    predicted_demand DECIMAL(8,2),
+    confidence_level DECIMAL(5,2),
+    model_version VARCHAR(50),
+    generated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (category_id) REFERENCES service_categories(category_id)
+);
+
+-- =============================================
+-- DISPUTE RESOLUTION
+-- =============================================
+
+-- Disputes Table
+CREATE TABLE disputes (
+    dispute_id INT PRIMARY KEY AUTO_INCREMENT,
+    booking_id INT NOT NULL,
+    complainant_id INT NOT NULL,
+    respondent_id INT NOT NULL,
+    dispute_reason TEXT NOT NULL,
+    dispute_type ENUM('payment', 'service_quality', 'cancellation', 'other') NOT NULL,
+    status ENUM('open', 'under_review', 'resolved', 'closed') DEFAULT 'open',
+    admin_notes TEXT,
+    resolution TEXT,
+    resolved_by INT,
+    resolved_at TIMESTAMP NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (booking_id) REFERENCES bookings(booking_id),
+    FOREIGN KEY (complainant_id) REFERENCES users(user_id),
+    FOREIGN KEY (respondent_id) REFERENCES users(user_id),
+    FOREIGN KEY (resolved_by) REFERENCES users(user_id)
+);
+
+-- =============================================
+-- ANALYTICS AND REPORTING
+-- =============================================
+
+-- Platform Analytics Table
+CREATE TABLE platform_analytics (
+    analytics_id INT PRIMARY KEY AUTO_INCREMENT,
+    date_recorded DATE NOT NULL,
+    total_users INT DEFAULT 0,
+    new_users_today INT DEFAULT 0,
+    total_bookings INT DEFAULT 0,
+    completed_bookings INT DEFAULT 0,
+    total_revenue DECIMAL(12,2) DEFAULT 0,
+    average_rating DECIMAL(3,2) DEFAULT 0,
+    most_popular_category_id INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (most_popular_category_id) REFERENCES service_categories(category_id)
+);
+
+-- =============================================
+-- INSERT SERVICE CATEGORIES
+-- =============================================
+
+INSERT INTO service_categories (category_name, description) VALUES
+('Home Services', 'Plumbing, electrical repairs, cleaning, and general home maintenance'),
+('Education & Tutoring', 'Subject tutoring, online classes, and educational support'),
+('Housekeeping', 'Laundry, maid services, and domestic assistance'),
+('Technical & IT Services', 'Computer repair, WiFi setup, and technical support'),
+('Errands & Delivery', 'Grocery runs, parcel delivery, and personal errands'),
+('Event Services', 'Catering, event hosting, and party planning'),
+('Child & Elder Care', 'Babysitting, elder assistance, and care services'),
+('Skilled Labor', 'Carpentry, welding, and specialized manual work');
+
+-- =============================================
+-- INSERT SAMPLE DATA
+-- =============================================
+
+-- Insert Admin User
+INSERT INTO users (username, password_hash, email, user_type, is_verified, verification_status) VALUES
+('Kyare Joaquino', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'kyare.joaquino@admin.matimatch.com', 'admin', TRUE, 'approved');
+
+INSERT INTO user_profiles (user_id, first_name, last_name, address, barangay, trust_score) VALUES
+(1, 'Kyare', 'Joaquino', 'Admin Office, Mati City Government Center', 'Central', 5.00);
+
+-- Insert Service Seeker
+INSERT INTO users (username, password_hash, email, phone, user_type, is_verified, verification_status) VALUES
+('Edward Jedah Arabia', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'edward.arabia@email.com', '09123456789', 'service_seeker', TRUE, 'approved');
+
+INSERT INTO user_profiles (user_id, first_name, middle_name, last_name, birth_date, gender, address, barangay, bio, trust_score, total_transactions) VALUES
+(2, 'Edward', 'Jedah', 'Arabia', '1998-05-15', 'male', 'Purok 3, Don Enrique Street, Mati City', 'Poblacion', 'BSIT student at Davao Oriental State University. Looking for reliable service providers for home and academic needs.', 4.85, 8);
+
+-- Insert Service Provider
+INSERT INTO users (username, password_hash, email, phone, user_type, is_verified, verification_status) VALUES
+('Jemar Carlos', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'jemar.carlos@email.com', '09987654321', 'service_provider', TRUE, 'approved');
+
+INSERT INTO user_profiles (user_id, first_name, last_name, birth_date, gender, address, barangay, bio, trust_score, total_transactions) VALUES
+(3, 'Jemar', 'Carlos', '1997-11-22', 'male', 'Purok 7, Lawigan Street, Mati City', 'Lawigan', 'Computer technician and BSIT graduate. Specializing in computer repair, network setup, and technical troubleshooting. Available for both home and office calls.', 4.92, 15);
+
+-- Insert ID Verification Records
+INSERT INTO id_verification (user_id, id_type, id_number, id_image_path, selfie_image_path, face_match_score, verification_status, verified_by, verification_date) VALUES
+(2, 'National_ID', '1234-5678-9012-3456', '/uploads/ids/edward_national_id.jpg', '/uploads/selfies/edward_selfie.jpg', 0.89, 'verified', 1, NOW()),
+(3, 'Driver_License', 'D12-34-567890', '/uploads/ids/jemar_drivers_license.jpg', '/uploads/selfies/jemar_selfie.jpg', 0.91, 'verified', 1, NOW());
+
+-- Insert Service Listing for Jemar
+INSERT INTO service_listings (provider_id, category_id, title, description, price_min, price_max, price_type, location_preference, is_active) VALUES
+(3, 4, 'Computer Repair & Technical Support', 'Professional computer repair services including hardware diagnostics, software troubleshooting, virus removal, and network setup. Available for both home and office visits in Mati City area.', 200.00, 1500.00, 'hourly', 'both', TRUE);
+
+-- Insert Sample Service Request from Edward
+INSERT INTO service_requests (seeker_id, category_id, title, description, budget_min, budget_max, preferred_date, location, urgency, status) VALUES
+(2, 4, 'Laptop WiFi Connection Issue', 'My laptop cannot connect to WiFi networks. Need technical assistance to diagnose and fix the connectivity problem. Urgent as I need it for online classes.', 300.00, 800.00, '2025-09-10', 'Purok 3, Don Enrique Street, Poblacion, Mati City', 'high', 'open');
+
+-- Insert Sample Booking
+INSERT INTO bookings (seeker_id, provider_id, listing_id, service_title, agreed_price, scheduled_date, scheduled_time, location, status) VALUES
+(2, 3, 1, 'Computer Repair & Technical Support', 500.00, '2025-09-05', '14:00:00', 'Purok 3, Don Enrique Street, Poblacion, Mati City', 'completed');
+
+-- Insert Sample Review
+INSERT INTO reviews (booking_id, reviewer_id, reviewee_id, rating, review_text, review_type) VALUES
+(1, 2, 3, 5, 'Excellent service! Jemar quickly diagnosed and fixed my computer issue. Very professional and knowledgeable. Highly recommended!', 'seeker_to_provider');
+
+-- Insert Sample Demand History Data
+INSERT INTO service_demand_history (category_id, date_recorded, hour_of_day, demand_count, booking_count, completion_count, location_area) VALUES
+(4, '2025-09-01', 14, 5, 3, 2, 'Poblacion'),
+(4, '2025-09-02', 15, 7, 4, 3, 'Poblacion'),
+(1, '2025-09-01', 9, 8, 5, 4, 'Central'),
+(2, '2025-09-01', 16, 3, 2, 2, 'Lawigan');
+
+-- Insert Sample Notifications
+INSERT INTO notifications (user_id, title, message, type, is_read) VALUES
+(2, 'Service Completed', 'Your computer repair service has been completed. Please rate your experience with Jemar Carlos.', 'booking', FALSE),
+(3, 'New Service Request', 'A new service request matching your skills has been posted in Technical & IT Services category.', 'booking', FALSE);
+
+-- =============================================
+-- CREATE INDEXES FOR BETTER PERFORMANCE
+-- =============================================
+
+-- User-related indexes
+CREATE INDEX idx_users_username ON users(username);
+CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX idx_users_type ON users(user_type);
+CREATE INDEX idx_users_verification_status ON users(verification_status);
+
+-- Service-related indexes
+CREATE INDEX idx_service_listings_provider ON service_listings(provider_id);
+CREATE INDEX idx_service_listings_category ON service_listings(category_id);
+CREATE INDEX idx_service_listings_active ON service_listings(is_active);
+CREATE INDEX idx_service_requests_seeker ON service_requests(seeker_id);
+CREATE INDEX idx_service_requests_category ON service_requests(category_id);
+CREATE INDEX idx_service_requests_status ON service_requests(status);
+
+-- Booking-related indexes
+CREATE INDEX idx_bookings_seeker ON bookings(seeker_id);
+CREATE INDEX idx_bookings_provider ON bookings(provider_id);
+CREATE INDEX idx_bookings_status ON bookings(status);
+CREATE INDEX idx_bookings_date ON bookings(scheduled_date);
+
+-- Demand forecasting indexes
+CREATE INDEX idx_demand_history_category_date ON service_demand_history(category_id, date_recorded);
+CREATE INDEX idx_demand_forecasts_category_date ON demand_forecasts(category_id, forecast_date);
+
+-- Message and notification indexes
+CREATE INDEX idx_messages_sender ON messages(sender_id);
+CREATE INDEX idx_messages_receiver ON messages(receiver_id);
+CREATE INDEX idx_notifications_user ON notifications(user_id);
+CREATE INDEX idx_notifications_unread ON notifications(user_id, is_read);
+
+-- =============================================
+-- DATABASE STATISTICS QUERY
+-- =============================================
+
+-- View to check database setup
+CREATE VIEW system_overview AS
+SELECT 
+    'Total Users' as metric, COUNT(*) as value FROM users
+UNION ALL
+SELECT 
+    'Service Providers' as metric, COUNT(*) as value FROM users WHERE user_type = 'service_provider'
+UNION ALL
+SELECT 
+    'Service Seekers' as metric, COUNT(*) as value FROM users WHERE user_type = 'service_seeker'
+UNION ALL
+SELECT 
+    'Active Service Listings' as metric, COUNT(*) as value FROM service_listings WHERE is_active = TRUE
+UNION ALL
+SELECT 
+    'Total Bookings' as metric, COUNT(*) as value FROM bookings
+UNION ALL
+SELECT 
+    'Completed Bookings' as metric, COUNT(*) as value FROM bookings WHERE status = 'completed';
+
+-- Query to verify sample data
+SELECT 'Database setup completed successfully!' as status;
