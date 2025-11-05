@@ -1,0 +1,511 @@
+/* Camera Capture Modal */
+.camera-capture-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.camera-capture-content {
+  background-color: #1a1a1a;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 650px;
+  color: white;
+  position: relative;
+  max-height: 72vh;
+  overflow-y: auto;
+}
+
+.camera-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #333;
+}
+
+.camera-header h2 {
+  margin: 0;
+  color: white;
+  font-size: 1.5rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover:not(:disabled) {
+  background-color: #333;
+  color: white;
+}
+
+.close-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Camera Container */
+.camera-container {
+  position: relative;
+  background-color: #000;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.camera-video {
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: cover;
+}
+
+.camera-video.document {
+  object-fit: contain;
+}
+
+.camera-video.selfie {
+  transform: scaleX(-1); /* Mirror selfie */
+}
+
+/* Loading State */
+.camera-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #ccc;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #333;
+  border-top: 3px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+/* Camera Overlay Guides */
+.camera-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.document-guide {
+  position: relative;
+  width: 80%;
+  height: 60%;
+  max-width: 400px;
+  max-height: 300px;
+}
+
+.guide-corners {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.corner {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #00ff00;
+  border-radius: 4px;
+}
+
+.corner.top-left {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner.top-right {
+  top: 0;
+  right: 0;
+  border-left: none;
+  border-bottom: none;
+}
+
+.corner.bottom-left {
+  bottom: 0;
+  left: 0;
+  border-right: none;
+  border-top: none;
+}
+
+.corner.bottom-right {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
+
+.guide-text {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #00ff00;
+  font-weight: 500;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+
+/* Selfie Guide */
+.selfie-guide {
+  position: relative;
+}
+
+.face-circle {
+  width: 200px;
+  height: 250px;
+  border: 3px solid #00ff00;
+  border-radius: 50%;
+  position: relative;
+}
+
+.selfie-guide .guide-text {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #00ff00;
+  font-weight: 500;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+
+/* Camera Controls */
+.camera-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: #1a1a1a;
+  border-top: 1px solid #333;
+  flex-wrap: wrap;
+}
+
+.camera-selection select {
+  background-color: #333;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+
+.flash-btn {
+  background-color: #333;
+  color: #ccc;
+  border: 1px solid #555;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.flash-btn:hover:not(:disabled) {
+  background-color: #444;
+}
+
+.flash-btn.active {
+  background-color: #ffc107;
+  color: #000;
+  border-color: #ffc107;
+}
+
+.flash-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Capture Button */
+.capture-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+  min-width: 140px;
+  justify-content: center;
+}
+
+.capture-btn:hover:not(:disabled) {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.capture-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.capture-circle {
+  width: 20px;
+  height: 20px;
+  border: 3px solid white;
+  border-radius: 50%;
+  position: relative;
+}
+
+.capture-circle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.capturing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.capture-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.cancel-capture-btn {
+  background-color: transparent;
+  color: #ccc;
+  border: 1px solid #555;
+  border-radius: 50px;
+  padding: 16px 24px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-capture-btn:hover:not(:disabled) {
+  background-color: #333;
+  color: white;
+}
+
+.cancel-capture-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Instructions */
+.capture-instructions {
+  padding: 20px;
+  background-color: #1a1a1a;
+  border-top: 1px solid #333;
+}
+
+.instructions h4 {
+  color: #007bff;
+  margin: 0 0 12px 0;
+  font-size: 1rem;
+}
+
+.instructions ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #ccc;
+}
+
+.instructions li {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Error Handling */
+.error-message {
+  background-color: #dc3545;
+  color: white;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 8px;
+}
+
+.error-message p {
+  margin: 0 0 16px 0;
+}
+
+.error-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-retry {
+  background-color: white;
+  color: #dc3545;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-retry:hover {
+  background-color: #f8f9fa;
+}
+
+.btn-cancel {
+  background-color: transparent;
+  color: white;
+  border: 1px solid white;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Animations */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .camera-capture-modal {
+    padding: 10px;
+  }
+
+  .camera-capture-content {
+    max-width: 100%;
+    max-height: 95vh;
+  }
+
+  .camera-header {
+    padding: 16px;
+  }
+
+  .camera-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .camera-video {
+    max-height: 50vh;
+  }
+
+  .camera-controls {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .capture-btn {
+    padding: 14px 28px;
+    font-size: 1rem;
+    min-width: 120px;
+  }
+
+  .document-guide {
+    width: 90%;
+    height: 50%;
+  }
+
+  .face-circle {
+    width: 150px;
+    height: 190px;
+  }
+
+  .corner {
+    width: 25px;
+    height: 25px;
+  }
+
+  .capture-instructions {
+    padding: 16px;
+  }
+
+  .instructions li {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .camera-controls {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .capture-btn {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+
+  .flash-btn {
+    width: 45px;
+    height: 45px;
+  }
+
+  .face-circle {
+    width: 120px;
+    height: 150px;
+  }
+
+  .document-guide {
+    width: 95%;
+    height: 45%;
+  }
+}

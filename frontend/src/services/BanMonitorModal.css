@@ -1,0 +1,233 @@
+/* BanMonitorModal.css - OOP CSS Classes for Ban Modal */
+
+/* Main overlay container */
+.ban-monitor-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Main modal container */
+.ban-monitor-modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 14px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+  animation: slideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+/* Modal animation keyframes */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.8) translateY(-30px);
+  }
+}
+
+/* Modal closing animation */
+.ban-monitor-modal.closing {
+  animation: slideOut 0.3s ease-in forwards;
+}
+
+/* Ban icon */
+.ban-monitor-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+/* Modal title */
+.ban-monitor-title {
+  color: #e53e3e;
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+/* Reason section */
+.ban-monitor-reason-section {
+  background: #f7fafc;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.ban-monitor-reason-title {
+  color: #4a5568;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.ban-monitor-reason-text {
+  color: #2d3748;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Ban duration section */
+.ban-monitor-duration-section {
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.ban-monitor-duration-section.temporary {
+  background: #fef5e7;
+  border: 1px solid #f6ad55;
+}
+
+.ban-monitor-duration-section.permanent {
+  background: #fed7d7;
+  border: 1px solid #fc8181;
+}
+
+.ban-monitor-duration-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.ban-monitor-duration-title.temporary {
+  color: #c05621;
+}
+
+.ban-monitor-duration-title.permanent {
+  color: #c53030;
+}
+
+.ban-monitor-duration-subtitle {
+  margin-bottom: 0.25rem;
+}
+
+.ban-monitor-duration-subtitle.temporary {
+  color: #744210;
+}
+
+.ban-monitor-duration-subtitle.permanent {
+  color: #9b2c2c;
+  font-size: 0.95rem;
+}
+
+.ban-monitor-duration-date {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-top: 0.25rem;
+}
+
+.ban-monitor-duration-date.temporary {
+  color: #c05621;
+}
+
+/* Support message */
+.ban-monitor-support-message {
+  color: #718096;
+  font-size: 0.9rem;
+  margin: 1.5rem 0;
+  line-height: 1.4;
+}
+
+/* Action button */
+.ban-monitor-btn {
+  background: #e53e3e;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(229, 62, 62, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.ban-monitor-btn:hover {
+  background: #c53030;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(229, 62, 62, 0.4);
+}
+
+.ban-monitor-btn:active {
+  transform: translateY(0);
+}
+
+.ban-monitor-btn:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Button loading state */
+.ban-monitor-btn.loading {
+  pointer-events: none;
+}
+
+.ban-monitor-btn.loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.ban-monitor-btn.loading .ban-monitor-btn-text {
+  opacity: 0;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .ban-monitor-modal {
+    margin: 1rem;
+    padding: 2rem;
+  }
+
+  .ban-monitor-icon {
+    font-size: 3rem;
+  }
+
+  .ban-monitor-title {
+    font-size: 1.5rem;
+  }
+}

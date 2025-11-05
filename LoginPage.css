@@ -1,0 +1,13 @@
+.logo {
+  max-width: 1200px; /* Increased from 900px */
+  width: 100%;       /* Fill container */
+  height: auto;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .logo {
+    max-width: 700px; /* Increased from 500px */
+    width: 100%;
+  }
+}

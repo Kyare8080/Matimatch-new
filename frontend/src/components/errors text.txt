@@ -1,0 +1,93 @@
+eeker Badge Debug: {totalNotifications: 0, unreadCount: 0, notifications: Array(0)}
+ServiceSeekerDashboard.js:1294 🔔 Seeker Badge Debug: {totalNotifications: 0, unreadCount: 0, notifications: Array(0)}
+ServiceSeekerDashboard.js:883 🎯 Applying to job post: 43
+BaseApiService.js:65  GET http://localhost:5000/api/service-requests/check-applied/43 net::ERR_CONNECTION_REFUSED
+makeRequest @ BaseApiService.js:65
+get @ BaseApiService.js:87
+checkAlreadyApplied @ ServiceRequestsService.js:100
+handleServiceAction @ ServiceSeekerDashboard.js:886
+onClick @ BrowseServices.js:163
+executeDispatch @ react-dom-client.development.js:16368
+runWithFiberInDEV @ react-dom-client.development.js:1518
+processDispatchQueue @ react-dom-client.development.js:16417
+(anonymous) @ react-dom-client.development.js:17016
+batchedUpdates$1 @ react-dom-client.development.js:3262
+dispatchEventForPluginEventSystem @ react-dom-client.development.js:16572
+dispatchEvent @ react-dom-client.development.js:20657
+dispatchDiscreteEvent @ react-dom-client.development.js:20625Understand this error
+ServiceRequestsService.js:103 Error checking application status: TypeError: Failed to fetch
+    at ServiceRequestsService.makeRequest (BaseApiService.js:65:1)
+    at ServiceRequestsService.get (BaseApiService.js:87:1)
+    at ServiceRequestsService.checkAlreadyApplied (ServiceRequestsService.js:100:1)
+    at handleServiceAction (ServiceSeekerDashboard.js:886:1)
+    at onClick (BrowseServices.js:163:1)
+    at executeDispatch (react-dom-client.development.js:16368:1)
+    at runWithFiberInDEV (react-dom-client.development.js:1518:1)
+    at processDispatchQueue (react-dom-client.development.js:16417:1)
+    at react-dom-client.development.js:17016:1
+    at batchedUpdates$1 (react-dom-client.development.js:3262:1)
+checkAlreadyApplied @ ServiceRequestsService.js:103
+await in checkAlreadyApplied
+handleServiceAction @ ServiceSeekerDashboard.js:886
+onClick @ BrowseServices.js:163
+executeDispatch @ react-dom-client.development.js:16368
+runWithFiberInDEV @ react-dom-client.development.js:1518
+processDispatchQueue @ react-dom-client.development.js:16417
+(anonymous) @ react-dom-client.development.js:17016
+batchedUpdates$1 @ react-dom-client.development.js:3262
+dispatchEventForPluginEventSystem @ react-dom-client.development.js:16572
+dispatchEvent @ react-dom-client.development.js:20657
+dispatchDiscreteEvent @ react-dom-client.development.js:20625Understand this error
+BaseApiService.js:65  POST http://localhost:5000/api/service-requests/apply net::ERR_CONNECTION_REFUSED
+makeRequest @ BaseApiService.js:65
+post @ BaseApiService.js:98
+applyToJobPost @ ServiceRequestsService.js:20
+handleServiceAction @ ServiceSeekerDashboard.js:895
+await in handleServiceAction
+onClick @ BrowseServices.js:163
+executeDispatch @ react-dom-client.development.js:16368
+runWithFiberInDEV @ react-dom-client.development.js:1518
+processDispatchQueue @ react-dom-client.development.js:16417
+(anonymous) @ react-dom-client.development.js:17016
+batchedUpdates$1 @ react-dom-client.development.js:3262
+dispatchEventForPluginEventSystem @ react-dom-client.development.js:16572
+dispatchEvent @ react-dom-client.development.js:20657
+dispatchDiscreteEvent @ react-dom-client.development.js:20625Understand this error
+ServiceRequestsService.js:30 Error applying to job post: TypeError: Failed to fetch
+    at ServiceRequestsService.makeRequest (BaseApiService.js:65:1)
+    at ServiceRequestsService.post (BaseApiService.js:98:1)
+    at ServiceRequestsService.applyToJobPost (ServiceRequestsService.js:20:1)
+    at handleServiceAction (ServiceSeekerDashboard.js:895:1)
+applyToJobPost @ ServiceRequestsService.js:30
+await in applyToJobPost
+handleServiceAction @ ServiceSeekerDashboard.js:895
+await in handleServiceAction
+onClick @ BrowseServices.js:163
+executeDispatch @ react-dom-client.development.js:16368
+runWithFiberInDEV @ react-dom-client.development.js:1518
+processDispatchQueue @ react-dom-client.development.js:16417
+(anonymous) @ react-dom-client.development.js:17016
+batchedUpdates$1 @ react-dom-client.development.js:3262
+dispatchEventForPluginEventSystem @ react-dom-client.development.js:16572
+dispatchEvent @ react-dom-client.development.js:20657
+dispatchDiscreteEvent @ react-dom-client.development.js:20625Understand this error
+ServiceSeekerDashboard.js:911 ❌ Error applying to job post: Error: Failed to apply: Failed to fetch
+    at ServiceRequestsService.applyToJobPost (ServiceRequestsService.js:31:1)
+    at async handleServiceAction (ServiceSeekerDashboard.js:895:1)
+handleServiceAction @ ServiceSeekerDashboard.js:911
+await in handleServiceAction
+onClick @ BrowseServices.js:163
+executeDispatch @ react-dom-client.development.js:16368
+runWithFiberInDEV @ react-dom-client.development.js:1518
+processDispatchQueue @ react-dom-client.development.js:16417
+(anonymous) @ react-dom-client.development.js:17016
+batchedUpdates$1 @ react-dom-client.development.js:3262
+dispatchEventForPluginEventSystem @ react-dom-client.development.js:16572
+dispatchEvent @ react-dom-client.development.js:20657
+dispatchDiscreteEvent @ react-dom-client.development.js:20625Understand this error
+ServiceSeekerDashboard.js:1294 🔔 Seeker Badge Debug: {totalNotifications: 0, unreadCount: 0, notifications: Array(0)}
+ServiceSeekerDashboard.js:1294 🔔 Seeker Badge Debug: {totalNotifications: 0, unreadCount: 0, notifications: Array(0)}
+ServiceSeekerDashboard.js:1294 🔔 Seeker Badge Debug: {totalNotifications: 0, unreadCount: 0, notifications: Array(0)}
+ServiceSeekerDashboard.js:1294 🔔 Seeker Badge Debug: {totalNotifications: 0, unreadCount: 0, notifications: Array(0)}
+
+when i try to applu to a job post it has this error in the console

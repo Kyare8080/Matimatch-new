@@ -1,0 +1,559 @@
+.skills-preferences-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.skills-preferences-content {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.skills-preferences-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e0e0e0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+
+.skills-preferences-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  padding: 0;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.skills-preferences-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.skills-preferences-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.skills-preferences-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.skills-preferences-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  border-radius: 10px;
+}
+
+.skills-preferences-body::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.section h3 {
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-description {
+  margin: 0 0 20px 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Skills Section */
+.current-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  min-height: 60px;
+  padding: 15px;
+  border: 2px dashed #e0e0e0;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+.current-skills:empty::before {
+  content: 'No skills added yet';
+  color: #999;
+  font-style: italic;
+}
+
+.skill-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.skill-tag button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.skill-tag button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.add-skills-section {
+  margin-bottom: 20px;
+}
+
+.skill-search input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+
+.skill-search input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.skill-suggestions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+}
+
+.skill-suggestion {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.skill-suggestion:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.custom-skill-section {
+  margin-top: 15px;
+}
+
+.add-custom-btn {
+  background: white;
+  border: 2px dashed #667eea;
+  color: #667eea;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-custom-btn:hover {
+  background: #667eea;
+  color: white;
+}
+
+.custom-skill-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.custom-skill-input input {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.custom-skill-input button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.custom-skill-input button:first-of-type {
+  background: #667eea;
+  color: white;
+}
+
+.custom-skill-input button:first-of-type:hover {
+  background: #5a6fd8;
+}
+
+.custom-skill-input button:last-of-type {
+  background: #e0e0e0;
+  color: #666;
+}
+
+.custom-skill-input button:last-of-type:hover {
+  background: #d0d0d0;
+}
+
+/* Categories Section */
+.categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.category-item {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+  transition: all 0.2s;
+}
+
+.category-item:hover {
+  border-color: #667eea;
+  background: #f8f9ff;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+}
+
+.category-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.category-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #667eea;
+}
+
+.category-checkbox input[type="checkbox"]:checked + .category-label {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.category-label {
+  font-size: 16px;
+  color: #333;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.expand-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #667eea;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.expand-btn:hover {
+  background: rgba(102, 126, 234, 0.1);
+}
+
+/* Subcategories Section */
+.subcategories {
+  padding: 0 15px 15px 15px;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.subcategory-description {
+  margin: 15px 0 10px 0;
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+}
+
+.subcategories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.subcategory-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+  font-size: 14px;
+}
+
+.subcategory-checkbox:hover {
+  border-color: #667eea;
+  background: #f8f9ff;
+}
+
+.subcategory-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #667eea;
+}
+
+.subcategory-checkbox input[type="checkbox"]:checked + .subcategory-label {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.subcategory-label {
+  color: #555;
+  line-height: 1.3;
+  transition: all 0.2s;
+}
+
+/* New Subcategories Structure */
+.subcategories-container {
+  padding: 0 15px 15px 15px;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.subcategories-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.subcategory-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: white;
+  font-size: 14px;
+  min-width: fit-content;
+  width: auto;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.subcategory-item:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.15);
+}
+
+.subcategory-item.selected {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  box-shadow: 0 0 0 1px #3b82f6;
+}
+
+.subcategory-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #3b82f6;
+  border-radius: 3px;
+}
+
+/* Custom checkbox styling for better blue appearance */
+.subcategory-item input[type="checkbox"]:checked {
+  accent-color: #3b82f6;
+  background-color: #3b82f6;
+}
+
+.subcategory-item .subcategory-label {
+  color: #374151;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: all 0.2s;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.subcategory-item.selected .subcategory-label {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.subcategory-item:hover .subcategory-label {
+  color: #1d4ed8;
+}
+
+/* Legacy grid styles for backwards compatibility */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+/* Actions */
+.skills-preferences-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  padding: 20px 30px;
+  border-top: 1px solid #e0e0e0;
+  background: #f8f9fa;
+  border-radius: 0 0 12px 12px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: white;
+  color: #666;
+  border: 2px solid #e0e0e0;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: #667eea;
+  background-color: #f8f9ff;
+}
+
+.error-message {
+  background: #fee;
+  color: #c33;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 20px 30px;
+  border: 1px solid #fcc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .skills-preferences-modal {
+    padding: 10px;
+  }
+  
+  .skills-preferences-content {
+    max-height: 95vh;
+  }
+  
+  .skills-preferences-header {
+    padding: 15px 20px;
+  }
+  
+  .skills-preferences-body {
+    padding: 20px;
+  }
+  
+  .skills-preferences-actions {
+    padding: 15px 20px;
+    flex-direction: column-reverse;
+  }
+  
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+}
